@@ -11,7 +11,68 @@
     />
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>David Kavanagh</title>
+
+    <!-- Primary meta -->
+    <link rel="canonical" href="https://dave-kav.dev/" />
+    <meta name="author" content="David Kavanagh" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dave-kav.dev" />
+    <meta property="og:locale" content="en_IE" />
+    <meta property="og:url" content="https://dave-kav.dev/" />
+    <meta property="og:title" content="David Kavanagh - Backend Engineer" />
+    <meta property="og:description" content="Profile page for David Kavanagh, a backend engineer based in Dublin, Ireland." />
+    <meta property="og:image" content="https://dave-kav.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Terminal window showing David Kavanagh, backend engineer in Dublin" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="David Kavanagh - Backend Engineer" />
+    <meta name="twitter:description" content="Profile page for David Kavanagh, a backend engineer based in Dublin, Ireland." />
+    <meta name="twitter:image" content="https://dave-kav.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Terminal window showing David Kavanagh, backend engineer in Dublin" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://dave-kav.com/#person",
+            "name": "David Kavanagh",
+            "jobTitle": "Software Engineer",
+            "url": "https://dave-kav.com/",
+            "image": "https://dave-kav.com/profile.jpeg",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dublin",
+              "addressCountry": "IE"
+            },
+            "sameAs": [
+              "https://dave-kav.dev/",
+              "https://github.com/dave-kav",
+              "https://www.linkedin.com/in/dave-kav",
+              "https://davekav.substack.com/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dave-kav.dev/#website",
+            "url": "https://dave-kav.dev/",
+            "name": "dave-kav.dev",
+            "description": "Profile page for David Kavanagh, a backend engineer based in Dublin, Ireland.",
+            "inLanguage": "en",
+            "author": { "@id": "https://dave-kav.com/#person" }
+          }
+        ]
+      }
+    </script>
+    <title>David Kavanagh - Backend Engineer</title>
     <script>
       // Apply the system theme before first paint (pre-rendered HTML ships dark).
       document.documentElement.setAttribute(

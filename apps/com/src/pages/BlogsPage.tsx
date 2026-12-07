@@ -2,6 +2,8 @@ import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fetchWritingFeed } from '../utils/writingFeed';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { PAGE_META } from '../pageMeta';
 import { WritingPost } from '../types/blog';
 import '../styles/home.css';
 
@@ -10,6 +12,8 @@ const SUBSTACK_URL = 'https://davekav.substack.com';
 type LoadState = 'loading' | 'ready' | 'error';
 
 const BlogsPage: FC = () => {
+  usePageMeta(PAGE_META['/blogs']);
+
   const [blogs, setBlogs] = useState<WritingPost[]>([]);
   const [state, setState] = useState<LoadState>('loading');
 
