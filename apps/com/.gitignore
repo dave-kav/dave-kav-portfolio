@@ -22,3 +22,6 @@ dist/
 Thumbs.db
 
 src/data/*.json
+
+# Generated at build time by scripts/fetch-writing.mjs
+public/writing.json

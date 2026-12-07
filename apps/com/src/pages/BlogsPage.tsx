@@ -1,33 +1,36 @@
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchRSSFeed } from '../utils/rssFetcher';
-import { BlogPost } from '../types/blog';
+import { fetchWritingFeed } from '../utils/writingFeed';
+import { WritingPost } from '../types/blog';
 import '../styles/home.css';
 
+const SUBSTACK_URL = 'https://davekav.substack.com';
+
+type LoadState = 'loading' | 'ready' | 'error';
+
 const BlogsPage: FC = () => {
-  const [blogs, setBlogs] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [blogs, setBlogs] = useState<WritingPost[]>([]);
+  const [state, setState] = useState<LoadState>('loading');
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        const response = await fetchRSSFeed('https://davekav.substack.com/feed');
-        if (response.status === 'ok') {
-          setBlogs(response.items);
-        }
-      } catch (error) {
-        console.error('Error fetching blog posts:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
+    const controller = new AbortController();
+    fetchWritingFeed(controller.signal)
+      .then((feed) => {
+        setBlogs(feed.posts);
+        setState('ready');
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        console.error('Error loading blog posts:', error);
+        setState('error');
+      });
+    return () => controller.abort();
   }, []);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
+    if (Number.isNaN(date.getTime())) return '';
     return date.toLocaleDateString('en-GB', {
       day: 'numeric',
       month: 'short',
@@ -55,7 +58,7 @@ const BlogsPage: FC = () => {
           Thoughts on software engineering, distributed systems, and building things.
         </motion.p>
         <motion.a
-          href="https://davekav.substack.com/subscribe"
+          href={`${SUBSTACK_URL}/subscribe`}
           target="_blank"
           rel="noopener noreferrer"
           className="blogs__subscribe"
@@ -68,28 +71,34 @@ const BlogsPage: FC = () => {
       </header>
 
       {/* Posts */}
-      <section className="blogs__list">
-        {loading ? (
-          <div className="blogs__loading">Loading posts...</div>
-        ) : (
+      <section className="blogs__list" aria-busy={state === 'loading'}>
+        {state === 'loading' && (
+          <div className="blogs__loading" role="status">Loading posts...</div>
+        )}
+        {state === 'error' && (
+          <div className="blogs__error" role="alert">
+            <p>Posts couldn&rsquo;t be loaded right now.</p>
+            <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
+              Read them on Substack &rarr;
+            </a>
+          </div>
+        )}
+        {state === 'ready' && (
           blogs.map((blog, index) => (
             <motion.article
-              key={index}
+              key={blog.id}
               className="blogs__post"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <time>{formatDate(blog.pubDate)}</time>
+              {blog.pubDate && <time dateTime={blog.pubDate}>{formatDate(blog.pubDate)}</time>}
               <h2>
                 <a href={blog.link} target="_blank" rel="noopener noreferrer">
                   {blog.title}
                 </a>
               </h2>
-              <div
-                className="blogs__excerpt"
-                dangerouslySetInnerHTML={{ __html: blog.description }}
-              />
+              {blog.excerpt && <p className="blogs__excerpt">{blog.excerpt}</p>}
               <a
                 href={blog.link}
                 target="_blank"

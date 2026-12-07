@@ -7,6 +7,9 @@ on:
       - 'apps/com/**'
       - 'packages/config/**'
   workflow_dispatch:
+  # Rebuild daily so new Substack posts appear on the Writing page.
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
