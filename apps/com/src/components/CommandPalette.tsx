@@ -3,6 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Command } from '../types/common';
 import './CommandPalette.css';
+import { track } from '../../../../shared/analytics/client';
+
+// Palette actions that are really CV or contact clicks get counted as those.
+const trackCommand = (id: string) => {
+  if (id === 'cv') track('cv_download', 'cv', 'palette');
+  else if (id === 'github' || id === 'linkedin' || id === 'email') track('contact_click', id, 'palette');
+  else track('palette_command', id, 'palette');
+};
 
 const HISTORY_KEY = 'command-palette-history';
 const MAX_HISTORY = 10;
@@ -119,6 +127,7 @@ const CommandPalette: React.FC = () => {
 
     // `.` shortcut to open terminal (only when not typing and palette closed)
     if (e.key === '.' && !isTyping && !isOpen) {
+      track('palette_command', 'terminal-shortcut', 'keyboard');
       window.open('https://dave-kav.dev', '_blank');
       return;
     }
@@ -140,6 +149,7 @@ const CommandPalette: React.FC = () => {
     if (e.key === 'Enter' && commands.length > 0) {
       e.preventDefault();
       addToHistory(commands[selectedIndex].id);
+      trackCommand(commands[selectedIndex].id);
       commands[selectedIndex].action();
       setIsOpen(false);
       setQuery('');
@@ -170,6 +180,7 @@ const CommandPalette: React.FC = () => {
 
   const handleCommand = (command: Command) => {
     addToHistory(command.id);
+    trackCommand(command.id);
     command.action();
     setIsOpen(false);
   };

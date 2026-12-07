@@ -1,0 +1,11 @@
+# Cloudflare Pages config for dave-kav-com. Once this file exists it is the
+# source of truth for the project's bindings and compatibility settings; they
+# can no longer be edited in the dashboard.
+name = "dave-kav-com"
+pages_build_output_dir = "./build"
+compatibility_date = "2026-03-07"
+
+# Click and terminal-command events written by functions/api/event.ts.
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "portfolio_events"

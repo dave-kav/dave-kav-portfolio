@@ -6,6 +6,7 @@ on:
       - 'apps/dev/**'
       - 'packages/config/**'
       - 'scripts/**'
+      - 'shared/**'
 
 permissions:
   contents: read

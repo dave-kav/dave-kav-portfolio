@@ -12,6 +12,8 @@ dave-kav-portfolio/
 │   └── resume/     # LaTeX resume generator
 ├── packages/
 │   └── config/     # Shared data and types (TypeScript)
+├── shared/
+│   └── analytics/  # Event tracker + Pages Function used by com and dev
 └── .github/
     └── workflows/  # Path-filtered CI/CD
 ```
@@ -54,8 +56,8 @@ All deployments are automated via GitHub Actions on push to `main`.
 
 | App | Trigger Paths | Target |
 |-----|---------------|--------|
-| com | `apps/com/**`, `packages/config/**` | Cloudflare Pages |
-| dev | `apps/dev/**`, `packages/config/**` | Cloudflare Pages |
+| com | `apps/com/**`, `packages/config/**`, `shared/**` | Cloudflare Pages |
+| dev | `apps/dev/**`, `packages/config/**`, `shared/**` | Cloudflare Pages |
 | resume | `apps/resume/**`, `packages/config/data/**` | Cloudflare R2 |
 
 ### Manual Deployment
@@ -79,6 +81,7 @@ gh workflow run build-resume.yml
 
 - **Pages projects**: `dave-kav-com`, `dave-kav-dev` (direct upload via wrangler)
 - **R2 bucket**: `dave-kav-resume` with public access enabled
+- **Analytics**: Cloudflare Web Analytics (page views) plus a `/api/event` Pages Function writing to Workers Analytics Engine (clicks, terminal commands). See [docs/analytics.md](docs/analytics.md).
 
 ## URLs
 

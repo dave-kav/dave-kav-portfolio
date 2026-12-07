@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { useConfig, ExperienceData, EducationData, ProjectsData, ExperienceItem, EducationItem, ProjectItem } from '../../hooks/useConfig';
-import { executeCommand, FileSystem } from './commands';
+import { executeCommand, getCommand, FileSystem } from './commands';
+import { track } from '../../../../../shared/analytics/client';
 import './Terminal.css';
 
 const buildFileSystem = (
@@ -353,6 +354,9 @@ export const Terminal: React.FC = () => {
       resolvePath,
       getPathCompletions,
     });
+
+    // Only the canonical command name is sent, never arguments or unknown input.
+    track('terminal_command', found ? getCommand(cmd)!.name : 'not-found', 'terminal');
 
     if (!found) {
       addOutput(`${cmd}: command not found. Type 'help' for available commands.`);
