@@ -3,16 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fetchRSSFeed } from '../utils/rssFetcher';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { PAGE_META } from '../pageMeta';
 import { BlogPost } from '../types/blog';
 import '../styles/home.css';
 
 const BlogsPage: FC = () => {
-  usePageMeta({
-    title: 'Writing - David Kavanagh',
-    description:
-      'Writing by David Kavanagh on software engineering, distributed systems, and building things.',
-    path: '/blogs',
-  });
+  usePageMeta(PAGE_META['/blogs']);
 
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);

@@ -25,3 +25,4 @@ Thumbs.db
 src/data/*.json
 public/logos/*
 !public/logos/.gitkeep
+build-ssr/

@@ -1,14 +1,5 @@
 import { useEffect } from 'react';
-
-export const SITE_URL = 'https://dave-kav.com';
-
-interface PageMeta {
-  /** Full document title, e.g. "Writing - David Kavanagh". */
-  title: string;
-  description: string;
-  /** Path relative to the site root, e.g. "/blogs". */
-  path: string;
-}
+import { PageMeta, pageUrl } from '../pageMeta';
 
 const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -32,12 +23,12 @@ const setCanonical = (href: string) => {
 
 /**
  * Keeps the document title, description, canonical URL and social tags in
- * sync with the current route. index.html holds the defaults that
- * non-JS crawlers and link unfurlers see.
+ * sync with the current route during client-side navigation. The
+ * pre-renderer writes the same tags into each route's static HTML.
  */
 export const usePageMeta = ({ title, description, path }: PageMeta) => {
   useEffect(() => {
-    const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+    const url = pageUrl(path);
 
     document.title = title;
     setMeta('name', 'description', description);
