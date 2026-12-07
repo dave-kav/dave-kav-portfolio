@@ -188,6 +188,10 @@ ${proj.repo ? `REPO: ${proj.repo}` : ''}
   return fs;
 };
 
+// Shown as clickable chips on first load, so visitors without a keyboard
+// (or who don't know where to start) can explore.
+const SUGGESTED_COMMANDS = ['whoami', 'ls', 'cat about.txt', 'contact'];
+
 interface HistoryEntry {
   type: 'input' | 'output';
   content: string | React.ReactNode;
@@ -215,6 +219,7 @@ export const Terminal: React.FC = () => {
     [isMobile]
   );
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [showWelcome, setShowWelcome] = useState(true);
   const [currentInput, setCurrentInput] = useState('');
   const [currentPath, setCurrentPath] = useState<string[]>([]);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -317,6 +322,7 @@ export const Terminal: React.FC = () => {
 
   const clearHistoryFn = useCallback(() => {
     setHistory([]);
+    setShowWelcome(false);
   }, []);
 
   const processCommand = useCallback((input: string) => {
@@ -405,6 +411,7 @@ export const Terminal: React.FC = () => {
           // Clear screen
           e.preventDefault();
           setHistory([]);
+          setShowWelcome(false);
           break;
         case 'c':
           // Cancel current input
@@ -508,6 +515,31 @@ export const Terminal: React.FC = () => {
       {/* Terminal content */}
       <div className="terminal" onClick={focusInput} ref={terminalRef}>
         <div className="terminal__content">
+          {showWelcome && (
+            <section className="terminal__welcome" aria-label="Welcome">
+              <p className="terminal__welcome-name">David Kavanagh</p>
+              <p className="terminal__welcome-muted">Software engineer · Dublin</p>
+              <p>
+                Type <span className="terminal__welcome-cmd">help</span> to see every command, or try one:
+              </p>
+              <div className="terminal__suggestions">
+                {SUGGESTED_COMMANDS.map(cmd => (
+                  <button
+                    key={cmd}
+                    type="button"
+                    className="terminal__suggestion"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      processCommand(cmd);
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    {cmd}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <div role="log" aria-label="Terminal output">
             {history.map((entry, i) => (
               <div

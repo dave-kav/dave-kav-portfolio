@@ -1,11 +1,12 @@
 import React from 'react';
-import { experiences, education } from '@dave-kav/config';
+import { experiences, education, projects } from '@dave-kav/config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PAGE_META } from '../pageMeta';
 import {
   HeroSection,
   CurrentRoleCard,
   TimelineSection,
+  ProjectsSection,
   ContactSection,
   HomeFooter,
 } from '../components/home';
@@ -23,6 +24,7 @@ const HomePage = () => {
       <HeroSection />
       {current && <CurrentRoleCard experience={current} />}
       <TimelineSection items={timeline} />
+      <ProjectsSection projects={projects} />
       <ContactSection />
       <HomeFooter />
     </main>

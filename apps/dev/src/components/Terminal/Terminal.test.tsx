@@ -23,6 +23,19 @@ describe('Terminal', () => {
     expect(screen.getByRole('link', { name: /close terminal/i })).toHaveAttribute('href', links.site);
   });
 
+  it('greets visitors with clickable starter commands', async () => {
+    render(<Terminal />);
+    const welcome = screen.getByRole('region', { name: 'Welcome' });
+    await userEvent.click(within(welcome).getByRole('button', { name: 'whoami' }));
+    expect(output().getByText(/whoami/)).toBeInTheDocument();
+  });
+
+  it('hides the welcome after clear', async () => {
+    render(<Terminal />);
+    await run('clear');
+    expect(screen.queryByRole('region', { name: 'Welcome' })).not.toBeInTheDocument();
+  });
+
   it('runs help', async () => {
     render(<Terminal />);
     await run('help');
