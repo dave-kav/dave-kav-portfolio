@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseFeed, toPlainText, safeUrl } from './fetch-writing.mjs';
+import { parseFeed, parseItems, toPlainText, safeUrl } from './fetch-writing.mjs';
 
 const feed = `<?xml version="1.0"?><rss><channel><title>Feed</title>
 <item>
@@ -53,4 +53,13 @@ test('handles entity-encoded HTML and bad dates', () => {
 
 test('toPlainText collapses whitespace', () => {
   assert.equal(toPlainText('  a\n\n <br/> b  '), 'a b');
+});
+
+test('parseItems sanitizes rss2json items the same way', () => {
+  const [post] = parseItems([
+    { guid: 'g', title: '<b>T</b>', link: 'https://x.test/p', pubDate: '2024-12-02 10:00:00', description: '<img src=x onerror=alert(1)>Hi' },
+  ]);
+  assert.equal(post.title, 'T');
+  assert.equal(post.excerpt, 'Hi');
+  assert.equal(parseItems([{ title: 'Bad', link: 'javascript:alert(1)' }]).length, 0);
 });
