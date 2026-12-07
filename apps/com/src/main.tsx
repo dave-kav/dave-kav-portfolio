@@ -1,22 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import { config } from '@fortawesome/fontawesome-svg-core';
-import '@fortawesome/fontawesome-svg-core/styles.css';
+import { BrowserRouter } from 'react-router';
 import App from './App';
-import { ThemeProvider } from './context/ThemeContext';
 import './App.css';
-
-// Icon CSS is bundled above so pre-rendered icons are sized before JS runs.
-config.autoAddCss = false;
 
 const container = document.getElementById('root')!;
 const app = (
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider>
-        <App />
-      </ThemeProvider>
+      <App />
     </BrowserRouter>
   </React.StrictMode>
 );

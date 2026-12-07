@@ -1,5 +1,13 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo, ReactNode } from 'react';
-import { useConfig, ExperienceData, EducationData, ProjectsData, ExperienceItem, EducationItem, ProjectItem } from '../../hooks/useConfig';
+import {
+  experiences,
+  education,
+  projects,
+  links,
+  type ExperienceItem,
+  type EducationItem,
+  type ProjectItem,
+} from '@dave-kav/config';
 import { executeCommand, FileSystem } from './commands';
 import './Terminal.css';
 
@@ -202,18 +210,9 @@ const useIsMobile = () => {
 
 export const Terminal: React.FC = () => {
   const isMobile = useIsMobile();
-  const { data: expData, loading: expLoading } = useConfig<ExperienceData>('experience');
-  const { data: eduData, loading: eduLoading } = useConfig<EducationData>('education');
-  const { data: projData, loading: projLoading } = useConfig<ProjectsData>('projects');
-
-  const loading = expLoading || eduLoading || projLoading;
-  const experiences = expData?.experiences || [];
-  const education = eduData?.education || [];
-  const projects = projData?.projects || [];
-
   const filesystem = useMemo(
     () => buildFileSystem(isMobile, experiences, education, projects),
-    [isMobile, experiences, education, projects]
+    [isMobile]
   );
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [currentInput, setCurrentInput] = useState('');
@@ -223,16 +222,6 @@ export const Terminal: React.FC = () => {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
-  const initializedRef = useRef(false);
-
-  // Initialize terminal - start with empty history (just the prompt)
-  useEffect(() => {
-    if (!initializedRef.current) {
-      initializedRef.current = true;
-      setHistory([]);
-    }
-  }, []);
-
   const getCurrentDir = useCallback((): FileSystem | string => {
     let current: FileSystem | string = filesystem;
     for (const dir of currentPath) {
@@ -475,7 +464,7 @@ export const Terminal: React.FC = () => {
   };
 
   return (
-    <div className="terminal-window">
+    <main className="terminal-window">
       {/* Plain-text profile for screen readers and crawlers. The terminal itself
           starts empty, so without this the pre-rendered page has no content. */}
       <section className="visually-hidden" aria-label="Profile summary">
@@ -494,46 +483,52 @@ export const Terminal: React.FC = () => {
         </ul>
         <h2>Links</h2>
         <ul>
-          <li><a href="https://dave-kav.com">dave-kav.com</a></li>
-          <li><a href="https://github.com/dave-kav">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/dave-kav">LinkedIn</a></li>
-          <li><a href="mailto:work@dave-kav.com">work@dave-kav.com</a></li>
+          <li><a href={links.site}>dave-kav.com</a></li>
+          <li><a href={links.github}>GitHub</a></li>
+          <li><a href={links.linkedin}>LinkedIn</a></li>
+          <li><a href={links.mailto}>{links.email}</a></li>
         </ul>
       </section>
       {/* Title bar */}
       <div className="terminal-window__titlebar">
         <div className="terminal-window__buttons">
           <a
-            href="https://dave-kav.com"
+            href={links.site}
             className="terminal-window__button terminal-window__button--close"
             title="Back to dave-kav.com"
+            aria-label="Close terminal and go back to dave-kav.com"
           />
-          <span className="terminal-window__button terminal-window__button--minimize" />
-          <span className="terminal-window__button terminal-window__button--maximize" />
+          <span className="terminal-window__button terminal-window__button--minimize" aria-hidden="true" />
+          <span className="terminal-window__button terminal-window__button--maximize" aria-hidden="true" />
         </div>
-        <div className="terminal-window__title">dave-kav — zsh — 80×24</div>
+        <div className="terminal-window__title" aria-hidden="true">dave-kav — zsh — 80×24</div>
         <div className="terminal-window__spacer" />
       </div>
 
       {/* Terminal content */}
       <div className="terminal" onClick={focusInput} ref={terminalRef}>
         <div className="terminal__content">
-          {history.map((entry, i) => (
-            <div
-              key={i}
-              className={`terminal__line terminal__line--${entry.type}`}
-            >
-              {typeof entry.content === 'string' ? (
-                <pre>{entry.content}</pre>
-              ) : (
-                <div className="terminal__output">{entry.content}</div>
-              )}
-            </div>
-          ))}
+          <div role="log" aria-label="Terminal output">
+            {history.map((entry, i) => (
+              <div
+                key={i}
+                className={`terminal__line terminal__line--${entry.type}`}
+              >
+                {typeof entry.content === 'string' ? (
+                  <pre>{entry.content}</pre>
+                ) : (
+                  <div className="terminal__output">{entry.content}</div>
+                )}
+              </div>
+            ))}
+          </div>
           <div className="terminal__input-line">
-            <span className="terminal__prompt">{getPathString()} $</span>
+            <label htmlFor="terminal-input" className="terminal__prompt">
+              {getPathString()} $<span className="visually-hidden"> Type a command, or help for a list</span>
+            </label>
             <input
               ref={inputRef}
+              id="terminal-input"
               type="text"
               className="terminal__input"
               value={currentInput}
@@ -553,9 +548,9 @@ export const Terminal: React.FC = () => {
           {getPathString()}
         </span>
         <span className="terminal-window__status-right">
-          <a href="https://dave-kav.com" className="terminal-window__status-link">dave-kav.com</a>
+          <a href={links.site} className="terminal-window__status-link">dave-kav.com</a>
         </span>
       </div>
-    </div>
+    </main>
   );
 };

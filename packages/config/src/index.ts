@@ -1,4 +1,3 @@
-// Re-export all types
 export type {
   ExperienceItem,
   EducationItem,
@@ -7,25 +6,7 @@ export type {
   BlogItem,
   Profile,
   Skills,
-  ExperienceData,
-  EducationData,
-  ProjectsData,
-  BlogsData,
-  ProfileData,
 } from './types.js';
+export type { Links } from './data/links.js';
 
-// Re-export data
-export { experiences, education, profile, blogs, projects } from './data/index.js';
-
-// Wrapper exports for backwards compatibility with useConfig hook
-import { experiences } from './data/experience.js';
-import { education } from './data/education.js';
-import { profile } from './data/profile.js';
-import { blogs } from './data/blogs.js';
-import { projects } from './data/projects.js';
-
-export const experienceData = { experiences };
-export const educationData = { education };
-export const profileData = { profile };
-export const blogsData = { blogs };
-export const projectsData = { projects };
+export { experiences, education, profile, blogs, projects, links } from './data/index.js';

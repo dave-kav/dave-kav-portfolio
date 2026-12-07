@@ -1,5 +1,5 @@
 import React from 'react';
-import { TimelineItem as TimelineItemType } from '../../types/experience';
+import type { TimelineItem as TimelineItemType } from '@dave-kav/config';
 
 interface TimelineItemProps {
   item: TimelineItemType;
@@ -13,10 +13,11 @@ const TimelineItem = ({ item }: TimelineItemProps) => {
   const logo = item.logo;
 
   return (
-    <div className="home__timeline-item">
-      {logo && <img src={logo} alt={title} className="home__timeline-logo" />}
+    <li className="home__timeline-item">
+      {/* Decorative: the organisation is named in the heading next to it. */}
+      {logo && <img src={logo} alt="" className="home__timeline-logo" />}
       <div className="home__timeline-content">
-        <h4>{title}</h4>
+        <h3>{title}</h3>
         <p className="role">{subtitle}</p>
         <p>{item.description}</p>
         {tags && tags.length > 0 && (
@@ -24,7 +25,7 @@ const TimelineItem = ({ item }: TimelineItemProps) => {
         )}
       </div>
       <div className="home__timeline-year">{item.period}</div>
-    </div>
+    </li>
   );
 };
 
