@@ -4,6 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { links } from '@dave-kav/config';
 import { Command } from '../types/common';
 import './CommandPalette.css';
+import { track } from '../../../../shared/analytics/client';
+
+// Palette actions that are really CV or contact clicks get counted as those.
+const trackCommand = (id: string) => {
+  if (id === 'cv') track('cv_download', 'cv', 'palette');
+  else if (id === 'github' || id === 'linkedin' || id === 'email') track('contact_click', id, 'palette');
+  else track('palette_command', id, 'palette');
+};
 
 const HISTORY_KEY = 'command-palette-history';
 const MAX_HISTORY = 10;
@@ -94,6 +102,7 @@ const CommandPalette: React.FC = () => {
   const runCommand = useCallback(
     (command: Command) => {
       addToHistory(command.id);
+      trackCommand(command.id);
       close();
       command.action();
     },
@@ -114,6 +123,7 @@ const CommandPalette: React.FC = () => {
 
       // `.` opens the terminal site (only when not typing and the palette is closed)
       if (e.key === '.' && !isTyping && !isOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        track('palette_command', 'terminal-shortcut', 'keyboard');
         openInNewTab(links.terminal);
         return;
       }

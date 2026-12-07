@@ -46,6 +46,8 @@ jobs:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-project-name: dave-kav-${{ inputs.app }}
-          directory: apps/${{ inputs.app }}/build
+          # Run wrangler from the app so it picks up functions/ and wrangler.toml
+          working-directory: apps/${{ inputs.app }}
+          directory: build
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-environment: preview

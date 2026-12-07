@@ -7,6 +7,7 @@ on:
       - 'apps/com/**'
       - 'packages/config/**'
       - 'scripts/**'
+      - 'shared/**'
   workflow_dispatch:
   # Rebuild daily so new Substack posts appear on the Writing page.
   schedule:

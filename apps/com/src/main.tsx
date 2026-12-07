@@ -3,6 +3,9 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import App from './App';
 import './App.css';
+import { installLinkTracking } from '../../../shared/analytics/client';
+
+installLinkTracking();
 
 const container = document.getElementById('root')!;
 const app = (

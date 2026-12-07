@@ -12,3 +12,6 @@ build/
 *.pdf
 *.synctex.gz
 apps/resume/resume.tex
+
+# Wrangler local state
+.wrangler/

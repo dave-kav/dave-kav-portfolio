@@ -6,6 +6,7 @@ on:
       - 'apps/com/**'
       - 'packages/config/**'
       - 'scripts/**'
+      - 'shared/**'
 
 permissions:
   contents: read

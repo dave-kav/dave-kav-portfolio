@@ -8,7 +8,8 @@ import {
   type EducationItem,
   type ProjectItem,
 } from '@dave-kav/config';
-import { executeCommand, FileSystem } from './commands';
+import { executeCommand, getCommand, FileSystem } from './commands';
+import { track } from '../../../../../shared/analytics/client';
 import './Terminal.css';
 
 const buildFileSystem = (
@@ -342,6 +343,9 @@ export const Terminal: React.FC = () => {
       resolvePath,
       getPathCompletions,
     });
+
+    // Only the canonical command name is sent, never arguments or unknown input.
+    track('terminal_command', found ? getCommand(cmd)!.name : 'not-found', 'terminal');
 
     if (!found) {
       addOutput(`${cmd}: command not found. Type 'help' for available commands.`);
