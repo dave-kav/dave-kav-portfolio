@@ -12,6 +12,67 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
+    <!-- Primary meta -->
+    <link rel="canonical" href="https://dave-kav.com/" />
+    <meta name="author" content="David Kavanagh" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="David Kavanagh" />
+    <meta property="og:locale" content="en_IE" />
+    <meta property="og:url" content="https://dave-kav.com/" />
+    <meta property="og:title" content="David Kavanagh - Software Engineer" />
+    <meta property="og:description" content="David Kavanagh - Software Engineer based in Dublin, Ireland. Building scalable backend systems and solving complex engineering challenges." />
+    <meta property="og:image" content="https://dave-kav.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="David Kavanagh, software engineer building backend systems in Dublin" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="David Kavanagh - Software Engineer" />
+    <meta name="twitter:description" content="David Kavanagh - Software Engineer based in Dublin, Ireland. Building scalable backend systems and solving complex engineering challenges." />
+    <meta name="twitter:image" content="https://dave-kav.com/og-image.png" />
+    <meta name="twitter:image:alt" content="David Kavanagh, software engineer building backend systems in Dublin" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://dave-kav.com/#person",
+            "name": "David Kavanagh",
+            "jobTitle": "Software Engineer",
+            "url": "https://dave-kav.com/",
+            "image": "https://dave-kav.com/profile.jpeg",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dublin",
+              "addressCountry": "IE"
+            },
+            "sameAs": [
+              "https://dave-kav.dev/",
+              "https://github.com/dave-kav",
+              "https://www.linkedin.com/in/dave-kav",
+              "https://davekav.substack.com/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dave-kav.com/#website",
+            "url": "https://dave-kav.com/",
+            "name": "David Kavanagh",
+            "description": "David Kavanagh - Software Engineer based in Dublin, Ireland. Building scalable backend systems and solving complex engineering challenges.",
+            "inLanguage": "en",
+            "author": { "@id": "https://dave-kav.com/#person" }
+          }
+        ]
+      }
+    </script>
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

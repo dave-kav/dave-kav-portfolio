@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { useConfig } from '../hooks/useConfig';
+import { usePageMeta } from '../hooks/usePageMeta';
 import {
   HeroSection,
   CurrentRoleCard,
@@ -17,6 +18,13 @@ const getStartYear = (period: string): number => {
 };
 
 const HomePage = () => {
+  usePageMeta({
+    title: 'David Kavanagh - Software Engineer',
+    description:
+      'David Kavanagh - Software Engineer based in Dublin, Ireland. Building scalable backend systems and solving complex engineering challenges.',
+    path: '/',
+  });
+
   const { data: expData, loading: expLoading } = useConfig<ExperienceData>('experience');
   const { data: eduData, loading: eduLoading } = useConfig<EducationData>('education');
 
