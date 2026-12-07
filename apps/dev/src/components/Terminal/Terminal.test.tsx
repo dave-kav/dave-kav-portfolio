@@ -4,65 +4,65 @@ import userEvent from '@testing-library/user-event';
 import { experiences, links } from '@dave-kav/config';
 import { Terminal } from './Terminal';
 
-const run = (command: string) => {
+const run = async (command: string) => {
   const input = screen.getByRole('textbox');
-  userEvent.type(input, `${command}{enter}`);
+  await userEvent.type(input, `${command}{Enter}`);
 };
 
 const output = () => within(screen.getByRole('log', { name: 'Terminal output' }));
 
 describe('Terminal', () => {
-  it('has a labelled, focused command input', () => {
+  it('has a labelled, focused command input', async () => {
     render(<Terminal />);
     const input = screen.getByRole('textbox', { name: /type a command/i });
     expect(input).toHaveFocus();
   });
 
-  it('gives the close button an accessible name', () => {
+  it('gives the close button an accessible name', async () => {
     render(<Terminal />);
     expect(screen.getByRole('link', { name: /close terminal/i })).toHaveAttribute('href', links.site);
   });
 
-  it('runs help', () => {
+  it('runs help', async () => {
     render(<Terminal />);
-    run('help');
+    await run('help');
     expect(output().getByText(/Available commands:/)).toBeInTheDocument();
   });
 
-  it('reports unknown commands', () => {
+  it('reports unknown commands', async () => {
     render(<Terminal />);
-    run('frobnicate');
+    await run('frobnicate');
     expect(output().getByText(/frobnicate: command not found/)).toBeInTheDocument();
   });
 
-  it('navigates into a directory and reads a file built from shared config', () => {
+  it('navigates into a directory and reads a file built from shared config', async () => {
     render(<Terminal />);
-    run('cd experience');
+    await run('cd experience');
     expect(screen.getByRole('textbox', { name: /^~\/experience \$/ })).toBeInTheDocument();
 
     const first = `1_${experiences[0].company.toLowerCase().replace(/[^a-z0-9]/g, '_')}.txt`;
-    run(`cat ${first}`);
+    await run(`cat ${first}`);
     expect(screen.getByRole('log')).toHaveTextContent(experiences[0].role);
   });
 
-  it('shows contact details from the shared links', () => {
+  it('shows contact details from the shared links', async () => {
     render(<Terminal />);
-    run('contact');
+    await run('contact');
     expect(screen.getByRole('log')).toHaveTextContent(links.email);
   });
 
-  it('recalls previous commands with the up arrow', () => {
+  it('recalls previous commands with the up arrow', async () => {
     render(<Terminal />);
-    run('whoami');
+    await run('whoami');
     const input = screen.getByRole('textbox');
-    userEvent.type(input, '{arrowup}');
+    await userEvent.type(input, '{ArrowUp}');
     expect(input).toHaveValue('whoami');
   });
 
-  it('clears the screen', () => {
+  it('clears the screen', async () => {
     render(<Terminal />);
-    run('whoami');
-    run('clear');
+    await run('whoami');
+    await run('clear');
     expect(screen.getByRole('log')).toBeEmptyDOMElement();
   });
 });

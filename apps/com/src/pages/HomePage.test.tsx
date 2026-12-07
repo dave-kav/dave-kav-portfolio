@@ -42,7 +42,7 @@ describe('HomePage', () => {
   it('links to the shared contact URLs and flags new-tab links', () => {
     renderHome();
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', links.mailto);
-    const github = screen.getByRole('link', { name: 'GitHub (opens in a new tab)' });
+    const github = screen.getByRole('link', { name: /^GitHub\s*\(opens in a new tab\)$/ });
     expect(github).toHaveAttribute('href', links.github);
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
   });

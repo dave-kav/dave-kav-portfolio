@@ -8,7 +8,7 @@
     "build:config": "pnpm --filter @dave-kav/config build",
     "dev:com": "pnpm --filter @dave-kav/com dev",
     "dev:dev": "pnpm --filter @dave-kav/dev dev",
-    "test": "pnpm build:config && CI=true pnpm --filter @dave-kav/com --filter @dave-kav/dev test"
+    "test": "pnpm build:config && pnpm --filter @dave-kav/com --filter @dave-kav/dev test"
   },
   "devDependencies": {
     "typescript": "^5.3.3",

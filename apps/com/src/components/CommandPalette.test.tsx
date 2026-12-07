@@ -32,7 +32,7 @@ describe('CommandPalette', () => {
     fireEvent.keyDown(document, { key: 'k', metaKey: true });
     const input = await screen.findByRole('combobox');
 
-    userEvent.type(input, 'git');
+    await userEvent.type(input, 'git');
     const options = screen.getAllByRole('option');
     expect(options).toHaveLength(1);
     expect(options[0]).toHaveTextContent('View GitHub');
@@ -54,7 +54,7 @@ describe('CommandPalette', () => {
 
   it('can be opened from the mobile button', async () => {
     renderPalette();
-    userEvent.click(screen.getByRole('button', { name: 'Open command menu' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open command menu' }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
 });

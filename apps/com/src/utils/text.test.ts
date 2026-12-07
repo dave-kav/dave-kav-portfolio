@@ -6,7 +6,7 @@ describe('htmlToText', () => {
   });
 
   it('never renders markup or runs handlers', () => {
-    const onError = jest.fn();
+    const onError = vi.fn();
     (window as any).__xss = onError;
     expect(htmlToText('<img src=x onerror="window.__xss()">safe')).toBe('safe');
     expect(onError).not.toHaveBeenCalled();

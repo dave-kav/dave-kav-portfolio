@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router';
 import BlogsPage from './BlogsPage';
 
 const mockFetch = (body: unknown, ok = true) => {
-  global.fetch = jest.fn(() =>
+  global.fetch = vi.fn(() =>
     ok ? Promise.resolve({ json: () => Promise.resolve(body) }) : Promise.reject(new Error('offline'))
   ) as unknown as typeof fetch;
 };
@@ -36,14 +36,14 @@ describe('BlogsPage', () => {
     renderBlogs();
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading posts...');
-    const link = await screen.findByRole('link', { name: 'First post (opens in a new tab)' });
+    const link = await screen.findByRole('link', { name: /^First post\s*\(opens in a new tab\)$/ });
     expect(link).toHaveAttribute('href', 'https://example.com/1');
     expect(screen.getByText('Hello there')).toBeInTheDocument();
     expect(document.querySelector('.blogs__excerpt img')).toBeNull();
   });
 
   it('tells the reader when posts cannot be loaded', async () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     mockFetch(null, false);
     renderBlogs();
 
