@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -9,7 +8,7 @@
 .home {
   min-height: 100vh;
   background: #fafafa;
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', -apple-system, sans-serif;
   color: #0a0a0a;
   overflow-x: hidden;
 }
@@ -472,5 +471,63 @@
 
   .blogs__post h2 {
     font-size: 1.25rem;
+  }
+}
+
+/* Entrance animations. These run from CSS rather than JavaScript so the
+   pre-rendered page paints immediately, and they are skipped entirely for
+   people who prefer reduced motion. */
+@keyframes homeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes homeRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-from, 100px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__hero {
+    animation: homeFadeIn 1s ease-out both;
+  }
+
+  .home__hero h1 {
+    animation: homeRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .home__hero .home__tagline {
+    animation: homeFadeIn 0.8s ease-out 0.6s both;
+  }
+
+  .blogs__header h1,
+  .blogs__header p,
+  .blogs__header .blogs__subscribe {
+    --rise-from: 20px;
+    animation: homeRise 0.6s ease-out both;
+  }
+
+  .blogs__header p {
+    animation-delay: 0.1s;
+  }
+
+  .blogs__header .blogs__subscribe {
+    animation-delay: 0.2s;
+  }
+
+  .blogs__post {
+    /* Per-post animation-delay is set inline for a staggered entrance. */
+    --rise-from: 30px;
+    animation: homeRise 0.5s ease-out both;
   }
 }

@@ -1,5 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+// Self-hosted variable font; only the subsets a page uses are downloaded.
+import '@fontsource-variable/jetbrains-mono';
 import App from './App';
 import './App.css';
 

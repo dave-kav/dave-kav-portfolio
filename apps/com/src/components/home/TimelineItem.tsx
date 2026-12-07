@@ -15,7 +15,17 @@ const TimelineItem = ({ item }: TimelineItemProps) => {
   return (
     <li className="home__timeline-item">
       {/* Decorative: the organisation is named in the heading next to it. */}
-      {logo && <img src={logo} alt="" className="home__timeline-logo" />}
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          className="home__timeline-logo"
+          width={48}
+          height={48}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <div className="home__timeline-content">
         <h3>{title}</h3>
         <p className="role">{subtitle}</p>
