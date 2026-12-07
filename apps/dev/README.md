@@ -21,7 +21,7 @@ npm install
 Start development server:
 
 ```bash
-npm start
+pnpm dev
 ```
 
 Build for production:
@@ -43,5 +43,5 @@ The site is automatically deployed via GitHub Actions when changes are pushed to
 
 1. Clone the repository
 2. Install dependencies: npm install
-3. Start development server: npm start
+3. Start development server: pnpm dev
 4. Visit http://localhost:3000

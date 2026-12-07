@@ -14,10 +14,16 @@ interface ThemeProviderProps {
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    // Check system preference immediately
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  // Start from the theme the pre-rendered HTML was built with, so the first
+  // client render matches it during hydration. The inline script in
+  // index.html has already set data-theme from the system preference before
+  // paint; we read it back after mount.
+  const [theme, setTheme] = useState<Theme>('dark');
+
+  useEffect(() => {
+    const initial: Theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    setTheme(initial);
+  }, []);
 
   useEffect(() => {
     // Set initial theme
