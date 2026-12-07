@@ -47,7 +47,7 @@
     0 25px 50px -12px rgba(0, 0, 0, 0.35);
   z-index: 1000;
   overflow: hidden;
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', -apple-system, sans-serif;
 }
 
 .command-palette__header {

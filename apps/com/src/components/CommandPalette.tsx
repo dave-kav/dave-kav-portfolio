@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { links } from '@dave-kav/config';
 import { Command } from '../types/common';
 import './CommandPalette.css';
@@ -187,7 +187,7 @@ const CommandPalette: React.FC = () => {
       <AnimatePresence>
         {isOpen && (
           <>
-            <motion.div
+            <m.div
               className="command-palette__overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -195,7 +195,7 @@ const CommandPalette: React.FC = () => {
               onClick={close}
               aria-hidden="true"
             />
-            <motion.div
+            <m.div
               className="command-palette"
               role="dialog"
               aria-modal="true"
@@ -243,7 +243,7 @@ const CommandPalette: React.FC = () => {
                   ))}
                 </ul>
               )}
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>

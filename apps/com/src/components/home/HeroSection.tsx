@@ -1,31 +1,18 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
+// Entrance animations are plain CSS (see home.css) so the pre-rendered hero is
+// painted straight away instead of waiting for JavaScript to fade it in.
 const HeroSection = () => {
   return (
-    <motion.section
-      className="home__hero"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
-      <motion.h1
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
+    <section className="home__hero">
+      <h1>
         David{' '}
         <span>Kavanagh</span>
-      </motion.h1>
-      <motion.p
-        className="home__tagline"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-      >
+      </h1>
+      <p className="home__tagline">
         Software engineer building backend systems. Based in Dublin.
-      </motion.p>
-    </motion.section>
+      </p>
+    </section>
   );
 };
 

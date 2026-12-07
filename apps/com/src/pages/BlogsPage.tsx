@@ -1,6 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { motion } from 'framer-motion';
 import { links } from '@dave-kav/config';
 import { fetchRSSFeed } from '../utils/rssFetcher';
 import { formatDate, htmlToText, toIsoDate } from '../utils/text';
@@ -38,32 +37,21 @@ const BlogsPage: FC = () => {
     <main className="home">
       <header className="blogs__header">
         <Link to="/" className="blogs__back">&larr; Back</Link>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <h1>
           Writing
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
+        </h1>
+        <p>
           Thoughts on software engineering, distributed systems, and building things.
-        </motion.p>
-        <motion.a
+        </p>
+        <a
           href={links.substackSubscribe}
           target="_blank"
           rel="noopener noreferrer"
           className="blogs__subscribe"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
         >
           Subscribe on Substack
           <span className="visually-hidden"> (opens in a new tab)</span>
-        </motion.a>
+        </a>
       </header>
 
       <section className="blogs__list" aria-label="Posts" aria-busy={status === 'loading'}>
@@ -77,12 +65,10 @@ const BlogsPage: FC = () => {
           )}
         </div>
         {blogs.map((blog, index) => (
-          <motion.article
+          <article
             key={blog.guid || blog.link}
             className="blogs__post"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
+            style={{ animationDelay: `${index * 0.1}s` }}
           >
             <time dateTime={toIsoDate(blog.pubDate)}>{formatDate(blog.pubDate)}</time>
             <h2>
@@ -99,7 +85,7 @@ const BlogsPage: FC = () => {
             >
               Read post &rarr;
             </a>
-          </motion.article>
+          </article>
         ))}
       </section>
 
