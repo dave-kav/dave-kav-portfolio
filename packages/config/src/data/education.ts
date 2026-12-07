@@ -4,16 +4,16 @@ export const education: EducationItem[] = [
   {
     type: 'education',
     id: 1,
-    school: 'University College Dublin',
+    school: 'Dublin City University',
     degree: 'Professional Academy Diploma in Leadership and Management',
     period: '2025',
     location: 'Dublin, Ireland',
     description:
-      'Completed an intensive leadership development program focused on modern management practices, strategic thinking, and organizational effectiveness. This program enhanced my ability to lead cross-functional teams and drive organizational change.',
+      'Leadership development programme covering modern management practice, strategic thinking, coaching, and leading teams through change.',
     highlights: [
-      'Achieved Distinction across all learning outcomes and practical assignments',
-      'Developed advanced coaching and mentoring skills for team development',
-      'Enhanced communication and stakeholder management capabilities',
+      'Achieved a Distinction across all learning outcomes and assignments',
+      'Built coaching and mentoring skills for developing engineers',
+      'Strengthened communication and stakeholder management',
     ],
     courses: [
       'Strategic Leadership',
@@ -27,14 +27,16 @@ export const education: EducationItem[] = [
   {
     type: 'education',
     id: 2,
+    // TODO(Dave): guess. In 2013-2017 this was Cork Institute of Technology (CIT),
+    // which became part of MTU in 2021. Add "(formerly CIT)"?
     school: 'Munster Technological University',
     degree: 'Bachelor of Science in Computer Science',
     period: '2013 - 2017',
     location: 'Cork, Ireland',
     description:
-      'Graduated with First Class Honours, specializing in distributed systems, advanced algorithms, and software engineering. Developed strong analytical and problem-solving skills through rigorous coursework and hands-on projects.',
+      'Graduated with First Class Honours, with a focus on distributed systems, algorithms and software engineering.',
     highlights: [
-      'Final Year Project: Designed and implemented an Optical Character Recognition (OCR) system tailored for retail betting applications. Utilized open-source technologies to develop a scalable, efficient solution that streamlined data entry processes, reducing manual workload for operators.',
+      'Final year project: built an optical character recognition (OCR) system for retail betting slips using open-source tools, cutting manual data entry for shop operators',
     ],
     courses: [
       'Software Engineering',

@@ -21,7 +21,7 @@ const buildFileSystem = (
     'about.txt': isMobile ? `
 ─────────────────────────────
   DAVID KAVANAGH
-  Software Engineer
+  Engineering Manager
 ─────────────────────────────
 
 I build scalable backend systems
@@ -42,7 +42,7 @@ Type 'help' for commands.
 ` : `
 ╔══════════════════════════════════════════════════════════════════╗
 ║                       DAVID KAVANAGH                              ║
-║                     Software Engineer                             ║
+║                    Engineering Manager                            ║
 ╚══════════════════════════════════════════════════════════════════╝
 
 I build scalable backend systems and solve complex engineering challenges.
@@ -468,7 +468,7 @@ export const Terminal: React.FC = () => {
       {/* Plain-text profile for screen readers and crawlers. The terminal itself
           starts empty, so without this the pre-rendered page has no content. */}
       <section className="visually-hidden" aria-label="Profile summary">
-        <h1>David Kavanagh, Software Engineer</h1>
+        <h1>David Kavanagh, Engineering Manager</h1>
         <p>
           I build scalable backend systems and solve complex engineering challenges.
           Based in Dublin, Ireland. Type <code>help</code> in the terminal to explore.

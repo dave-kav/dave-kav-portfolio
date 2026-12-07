@@ -24,7 +24,7 @@ export const whoamiCommand: Command = {
   name: 'whoami',
   description: 'Display current user',
   handler: ({ addOutput }) => {
-    addOutput('david.kavanagh - Software Engineer @ Whatnot');
+    addOutput('david.kavanagh - Engineering Manager @ Whatnot');
   },
 };
 

@@ -14,9 +14,9 @@ export interface PageMeta {
  */
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'David Kavanagh - Software Engineer',
+    title: 'David Kavanagh - Engineering Manager',
     description:
-      'David Kavanagh - Software Engineer based in Dublin, Ireland. Building scalable backend systems and solving complex engineering challenges.',
+      'David Kavanagh is an engineering manager in Dublin, Ireland, leading teams that build payments and financial systems.',
     path: '/',
   },
   '/blogs': {

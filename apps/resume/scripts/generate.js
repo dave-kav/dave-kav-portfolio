@@ -61,11 +61,11 @@ function generate() {
 
 % Personal Information
 \\name{David}{Kavanagh}
-\\email{work@dave-kav.com}
-\\phone[mobile]{083 427 4918}
-\\social[linkedin]{dave-kav}
-\\social[github]{dave-kav}
-\\homepage{dave-kav.com}
+\\title{${escapeLatex(profile.title)}}
+\\email{${profile.email}}
+${profile.phone ? `\\phone[mobile]{${escapeLatex(profile.phone)}}\n` : ''}\\social[linkedin]{${profile.linkedin}}
+\\social[github]{${profile.github}}
+\\homepage{${profile.website}}
 
 \\begin{document}
 

@@ -1,30 +1,35 @@
 import type { ProjectItem } from '../types.js';
 
+// TODO(Dave): any other side projects, talks, open-source contributions or
+// write-ups worth listing? Two projects, one of which is this site, is thin.
+
 export const projects: ProjectItem[] = [
   {
     id: 1,
     title: 'This Website',
     description:
-      'Personal portfolio monorepo with editorial and terminal-style sites, built with React, TypeScript, and Claude Code',
+      'A pnpm monorepo that powers two sites and a CV from one source of truth: an editorial portfolio at dave-kav.com, a terminal-style site at dave-kav.dev, and a LaTeX resume generated from the same data. Built with React, TypeScript and Claude Code.',
     repo: 'https://github.com/dave-kav/dave-kav-portfolio',
-    tech: ['React', 'TypeScript', 'pnpm Workspaces', 'Cloudflare Pages'],
+    tech: ['React', 'TypeScript', 'Vite', 'pnpm Workspaces', 'Cloudflare Pages', 'LaTeX'],
     highlights: [
-      'Monorepo with shared config package for type-safe data imports',
-      'Path-filtered GitHub Actions for efficient CI/CD',
-      'LaTeX resume auto-generated from config data',
-      'Companion terminal site at dave-kav.dev',
+      'Shared, typed config package feeds both sites and the CV, so content changes in one place',
+      'Pages are pre-rendered at build time for fast loads and proper link previews',
+      'Path-filtered GitHub Actions deploy only the site that changed, with preview builds for pull requests',
+      'Resume PDF is rebuilt from config data on every change',
     ],
     thumbnail: 'logo.svg',
   },
   {
     id: 2,
     title: 'Irish Rail Timetable',
-    description: 'A Raycast extension that allows you to search for Irish Rail live departure times',
+    // TODO(Dave): is it published in the Raycast Store? If so, add the store link and any install count.
+    description:
+      'A Raycast extension for checking live Irish Rail departures from your keyboard, without opening a browser or app.',
     repo: 'https://github.com/dave-kav/raycast-irish-rail',
-    tech: ['TypeScript', 'Raycast SDK'],
+    tech: ['TypeScript', 'React', 'Raycast API'],
     highlights: [
-      'Developed a Raycast extension that allows users to search for Irish Rail live departure times',
-      'Utilized the Irish Rail API to fetch live data',
+      'Search any station and see its live departure times',
+      'Pulls real-time data from the Irish Rail API',
     ],
     thumbnail: 'logos/raycast.svg',
   },
