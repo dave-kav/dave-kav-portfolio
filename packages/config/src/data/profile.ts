@@ -2,18 +2,15 @@ import type { Profile } from '../types.js';
 
 export const profile: Profile = {
   name: 'David Kavanagh',
-  // TODO(Dave): "Software Engineer" or "Senior Software Engineer"? The old
-  // summary said Senior; the Whatnot role says Software Engineer.
-  title: 'Software Engineer',
+  title: 'Engineering Manager',
   location: 'Dublin, Ireland',
   email: 'work@dave-kav.com',
-  // TODO(Dave): this is printed on the public CV PDF. Keep it, or drop it?
-  phone: '083 427 4918',
   website: 'dave-kav.com',
   linkedin: 'dave-kav',
   github: 'dave-kav',
   summary:
-    'Backend engineer with 9 years of experience building cloud-native systems where correctness matters: payments, cardholder authentication, and now accounting and tax at Whatnot. Previously led the Payments team at Evervault. Has shipped production services in Rust, TypeScript, Python, Java and Scala. Focused on clear APIs, reliable infrastructure, and helping other engineers do their best work.',
+    // TODO(Dave): confirm the scope you manage at Whatnot (team name, size).
+    'Engineering manager at Whatnot, leading backend work in Accounting, Tax and Reporting. 9 years of building cloud-native systems where correctness matters: payments, cardholder authentication and financial reporting. Previously led the Payments team at Evervault, and has shipped production services in Rust, TypeScript, Python, Java and Scala. Focused on building teams that ship reliable systems, and on helping engineers do their best work.',
   skills: {
     languages: 'Python, TypeScript, Rust, Java, Scala, JavaScript, SQL',
     data: 'Snowflake, DBT, PostgreSQL, MySQL, Redis, Kafka',

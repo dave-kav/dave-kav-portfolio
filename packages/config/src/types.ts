@@ -60,7 +60,8 @@ export interface Profile {
   title: string;
   location: string;
   email: string;
-  phone: string;
+  /** Optional; left out of the public sites and CV. */
+  phone?: string;
   website: string;
   linkedin: string;
   github: string;

@@ -61,6 +61,7 @@ function generate() {
 
 % Personal Information
 \\name{David}{Kavanagh}
+\\title{${escapeLatex(profile.title)}}
 \\email{${profile.email}}
 ${profile.phone ? `\\phone[mobile]{${escapeLatex(profile.phone)}}\n` : ''}\\social[linkedin]{${profile.linkedin}}
 \\social[github]{${profile.github}}

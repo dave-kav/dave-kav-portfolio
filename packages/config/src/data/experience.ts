@@ -9,13 +9,17 @@ export const experiences: ExperienceItem[] = [
     type: 'work',
     id: 1,
     company: 'Whatnot',
-    role: 'Software Engineer',
+    // TODO(Dave): did you join as an engineer and get promoted? If so, when?
+    // The CV could show both titles, e.g. "Engineering Manager (Software Engineer 2025)".
+    role: 'Engineering Manager',
     period: '2025 - Present',
     location: 'Dublin, Ireland',
     description:
-      "Backend engineer on the Accounting, Tax and Reporting team at Whatnot, the live shopping marketplace. Building the services and data pipelines that keep the company's financial records accurate and its tax obligations met as the marketplace grows.",
+      "Engineering manager for Accounting, Tax and Reporting at Whatnot, the live shopping marketplace. The team builds the services and data pipelines that keep the company's financial records accurate and its tax obligations met as the marketplace grows.",
+    // TODO(Dave): these highlights still read as an engineer's. Add management
+    // outcomes: team size, hiring, delivery, or a system the team shipped.
     highlights: [
-      // TODO(Dave): name one system you built or own, and what it changed.
+      'Lead the engineering team responsible for financial reporting and tax compliance systems',
       'Build and run backend services for financial reporting and tax compliance',
       // TODO(Dave): guess. Is "models in Snowflake and DBT" right? Where does Teradata fit?
       'Build data pipelines and models in Python, Snowflake and DBT that feed accounting and tax reporting',
@@ -54,8 +58,6 @@ export const experiences: ExperienceItem[] = [
     period: '2022 - 2024',
     location: 'Dublin, Ireland',
     description:
-      // TODO(Dave): guess. In 3-D Secure, ACS usually means Access Control Server.
-      // The old copy said "Authentication and Cardholder Verification System". Which is right?
       'Core engineer on a next-generation 3-D Secure Access Control Server (ACS), the system that authenticates cardholders so online card payments are secure without adding friction. Built on TypeScript and AWS with a focus on security, performance and scale.',
     highlights: [
       'Led the design and development of key ACS features on a scalable, secure AWS architecture',
@@ -68,8 +70,6 @@ export const experiences: ExperienceItem[] = [
   {
     type: 'work',
     id: 4,
-    // TODO(Dave): there is an unused slack.svg logo. Was this role in Slack
-    // after the acquisition? If so, "Slack (Salesforce)" may read better.
     company: 'Salesforce',
     role: 'Software Engineer',
     period: '2021 - 2022',

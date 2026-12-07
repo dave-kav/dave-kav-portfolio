@@ -149,7 +149,7 @@ export const manCommand: Command = {
 DAVE(1)                   Portfolio Manual                   DAVE(1)
 
 NAME
-       dave - Software Engineer specializing in backend systems
+       dave - Engineering Manager for backend and payments systems
 
 SYNOPSIS
        dave [OPTIONS] [PROJECT]

@@ -4,7 +4,7 @@ export const education: EducationItem[] = [
   {
     type: 'education',
     id: 1,
-    school: 'University College Dublin',
+    school: 'Dublin City University',
     degree: 'Professional Academy Diploma in Leadership and Management',
     period: '2025',
     location: 'Dublin, Ireland',
@@ -22,7 +22,6 @@ export const education: EducationItem[] = [
       'Team Dynamics',
       'Strategic Planning',
     ],
-    // TODO(Dave): this is the DCU logo but the school is UCD. Which is right?
     logo: '/logos/dcu.png',
   },
   {
