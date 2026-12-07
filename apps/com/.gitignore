@@ -23,3 +23,6 @@ Thumbs.db
 
 src/data/*.json
 build-ssr/
+
+# Generated at build time by scripts/fetch-writing.mjs
+public/writing.json

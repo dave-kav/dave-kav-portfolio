@@ -2,11 +2,11 @@ import React, { FC, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { links } from '@dave-kav/config';
-import { fetchRSSFeed } from '../utils/rssFetcher';
-import { formatDate, htmlToText, toIsoDate } from '../utils/text';
+import { fetchWritingFeed } from '../utils/writingFeed';
+import { formatDate } from '../utils/text';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PAGE_META } from '../pageMeta';
-import { BlogPost } from '../types/blog';
+import { WritingPost } from '../types/blog';
 import ExternalLink from '../components/ExternalLink';
 import '../styles/home.css';
 
@@ -15,23 +15,20 @@ type Status = 'loading' | 'ready' | 'error';
 const BlogsPage: FC = () => {
   usePageMeta(PAGE_META['/blogs']);
 
-  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [blogs, setBlogs] = useState<WritingPost[]>([]);
   const [status, setStatus] = useState<Status>('loading');
 
   useEffect(() => {
-    let cancelled = false;
-    fetchRSSFeed(links.substackFeed)
-      .then((response) => {
-        if (cancelled) return;
-        setBlogs(response.items);
+    const controller = new AbortController();
+    fetchWritingFeed(controller.signal)
+      .then((feed) => {
+        setBlogs(feed.posts);
         setStatus('ready');
       })
       .catch(() => {
-        if (!cancelled) setStatus('error');
+        if (!controller.signal.aborted) setStatus('error');
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   return (
@@ -78,17 +75,17 @@ const BlogsPage: FC = () => {
         </div>
         {blogs.map((blog, index) => (
           <motion.article
-            key={blog.guid || blog.link}
+            key={blog.id}
             className="blogs__post"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
-            <time dateTime={toIsoDate(blog.pubDate)}>{formatDate(blog.pubDate)}</time>
+            {blog.pubDate && <time dateTime={blog.pubDate}>{formatDate(blog.pubDate)}</time>}
             <h2>
               <ExternalLink href={blog.link}>{blog.title}</ExternalLink>
             </h2>
-            <p className="blogs__excerpt">{htmlToText(blog.description)}</p>
+            {blog.excerpt && <p className="blogs__excerpt">{blog.excerpt}</p>}
             <a
               href={blog.link}
               target="_blank"

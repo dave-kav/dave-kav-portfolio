@@ -25,12 +25,13 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "dev": "vite",
-    "start": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir build-ssr && node ../../scripts/prerender.mjs / /blogs",
+    "dev": "node scripts/fetch-writing.mjs && vite",
+    "start": "node scripts/fetch-writing.mjs && vite",
+    "build": "node scripts/fetch-writing.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir build-ssr && node ../../scripts/prerender.mjs / /blogs",
     "preview": "vite preview --outDir build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "fetch-writing": "node scripts/fetch-writing.mjs"
   },
   "packageManager": "pnpm@9.12.3+sha512.cce0f9de9c5a7c95bef944169cc5dfe8741abfb145078c0d508b868056848a87c81e626246cb60967cbd7fd29a6c062ef73ff840d96b3c86c40ac92cf4a813ee",
   "type": "module"

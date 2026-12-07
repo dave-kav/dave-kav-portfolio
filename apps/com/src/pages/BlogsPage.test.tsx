@@ -5,7 +5,9 @@ import BlogsPage from './BlogsPage';
 
 const mockFetch = (body: unknown, ok = true) => {
   global.fetch = vi.fn(() =>
-    ok ? Promise.resolve({ json: () => Promise.resolve(body) }) : Promise.reject(new Error('offline'))
+    ok
+      ? Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) })
+      : Promise.reject(new Error('offline'))
   ) as unknown as typeof fetch;
 };
 
@@ -17,19 +19,18 @@ const renderBlogs = () =>
   );
 
 describe('BlogsPage', () => {
-  it('shows posts with excerpts as plain text', async () => {
+  it('shows posts from writing.json as plain text', async () => {
     mockFetch({
-      status: 'ok',
-      feed: {},
-      items: [
+      ok: true,
+      fetchedAt: '2024-03-06T00:00:00.000Z',
+      posts: [
         {
-          guid: '1',
+          id: '1',
           title: 'First post',
           link: 'https://example.com/1',
-          description: '<p>Hello <img src=x onerror="alert(1)">there</p>',
-          content: '',
-          pubDate: '2024-03-05 10:00:00',
-          author: 'Dave',
+          pubDate: '2024-03-05T10:00:00.000Z',
+          // Excerpts are plain text by the time they reach the page; markup must render as text.
+          excerpt: 'Hello <img src=x onerror="alert(1)"> there',
         },
       ],
     });
@@ -38,8 +39,16 @@ describe('BlogsPage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Loading posts...');
     const link = await screen.findByRole('link', { name: /^First post\s*\(opens in a new tab\)$/ });
     expect(link).toHaveAttribute('href', 'https://example.com/1');
-    expect(screen.getByText('Hello there')).toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledWith('/writing.json', expect.anything());
+    expect(screen.getByText(/Hello <img/)).toBeInTheDocument();
     expect(document.querySelector('.blogs__excerpt img')).toBeNull();
+  });
+
+  it('shows the error state when the build wrote no posts', async () => {
+    mockFetch({ ok: false, fetchedAt: '2024-03-06T00:00:00.000Z', posts: [] });
+    renderBlogs();
+
+    expect(await screen.findByText(/Couldn't load posts/)).toBeInTheDocument();
   });
 
   it('tells the reader when posts cannot be loaded', async () => {
