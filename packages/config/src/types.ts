@@ -67,24 +67,3 @@ export interface Profile {
   summary: string;
   skills: Skills;
 }
-
-// Wrapper types for backwards compatibility
-export interface ExperienceData {
-  experiences: ExperienceItem[];
-}
-
-export interface EducationData {
-  education: EducationItem[];
-}
-
-export interface ProjectsData {
-  projects: ProjectItem[];
-}
-
-export interface BlogsData {
-  blogs: BlogItem[];
-}
-
-export interface ProfileData {
-  profile: Profile;
-}

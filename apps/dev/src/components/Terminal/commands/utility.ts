@@ -1,4 +1,7 @@
+import { links } from '@dave-kav/config';
 import { Command } from './types';
+
+const stripProtocol = (url: string) => url.replace(/^https?:\/\//, '');
 
 export const clearCommand: Command = {
   name: 'clear',
@@ -31,10 +34,10 @@ export const contactCommand: Command = {
   description: 'Show contact information',
   handler: ({ addOutput }) => {
     addOutput(`
-📧 Email:    work@dave-kav.com
-🐙 GitHub:   github.com/dave-kav
-💼 LinkedIn: linkedin.com/in/dave-kav
-🌐 Website:  dave-kav.com
+📧 Email:    ${links.email}
+🐙 GitHub:   ${stripProtocol(links.github)}
+💼 LinkedIn: ${stripProtocol(links.linkedin)}
+🌐 Website:  ${stripProtocol(links.site)}
 `);
   },
 };
@@ -63,7 +66,7 @@ export const exitCommand: Command = {
   handler: ({ addOutput }) => {
     addOutput('Goodbye! Redirecting to dave-kav.com...');
     setTimeout(() => {
-      window.location.href = 'https://dave-kav.com';
+      window.location.href = links.site;
     }, 500);
   },
 };
