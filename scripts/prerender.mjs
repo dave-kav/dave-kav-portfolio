@@ -26,10 +26,40 @@ if (!template.includes('<!--app-html-->')) {
   throw new Error('build/index.html is missing the <!--app-html--> placeholder');
 }
 
-const { render } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, meta } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+
+const SITE_URL_RE = /<link rel="canonical" href="(https?:\/\/[^/"]+)/;
+const escapeAttr = (v) =>
+  v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Optional: entry-server may export meta(url) -> { title, description, path }
+// to give each route its own title, description, canonical and social tags.
+function applyMeta(html, route) {
+  const m = typeof meta === 'function' ? meta(route) : undefined;
+  if (!m) return html;
+  const origin = html.match(SITE_URL_RE)?.[1];
+  const url = origin ? `${origin}${m.path}` : undefined;
+  const title = escapeAttr(m.title);
+  const desc = escapeAttr(m.description);
+  const setContent = (attr, key, value) => {
+    const re = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`);
+    html = html.replace(re, `$1${value}$2`);
+  };
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${desc}$2`);
+  setContent('property', 'og:title', title);
+  setContent('property', 'og:description', desc);
+  setContent('name', 'twitter:title', title);
+  setContent('name', 'twitter:description', desc);
+  if (url) {
+    html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+    setContent('property', 'og:url', url);
+  }
+  return html;
+}
 
 for (const route of routes) {
-  const html = template.replace('<!--app-html-->', render(route));
+  const html = applyMeta(template.replace('<!--app-html-->', render(route)), route);
   const file = route === '/' ? 'index.html' : `${route.replace(/^\/|\/$/g, '')}.html`;
   const dest = path.join(outDir, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
