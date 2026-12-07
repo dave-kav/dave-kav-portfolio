@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/dev/**'
       - 'packages/config/**'
+      - 'scripts/**'
 
 permissions:
   contents: read

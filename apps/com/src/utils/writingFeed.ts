@@ -5,7 +5,7 @@ import { WritingFeed } from '../types/blog';
  * Throws when the file is missing or the build couldn't reach Substack.
  */
 export async function fetchWritingFeed(signal?: AbortSignal): Promise<WritingFeed> {
-  const response = await fetch(`${process.env.PUBLIC_URL}/writing.json`, { signal });
+  const response = await fetch(`${import.meta.env.BASE_URL}writing.json`, { signal });
   if (!response.ok) {
     throw new Error(`Failed to load posts (HTTP ${response.status})`);
   }

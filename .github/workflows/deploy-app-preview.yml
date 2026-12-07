@@ -35,9 +35,9 @@ jobs:
         run: pnpm --filter @dave-kav/config build
 
       - name: Type Check
-        run: pnpm --filter @dave-kav/${{ inputs.app }} tsc --noEmit
+        run: pnpm --filter @dave-kav/${{ inputs.app }} typecheck
 
-      - name: Build React App
+      - name: Build and Pre-render App
         run: pnpm --filter @dave-kav/${{ inputs.app }} build
 
       - name: Deploy to Cloudflare Pages
