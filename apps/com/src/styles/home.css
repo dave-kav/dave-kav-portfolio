@@ -331,6 +331,22 @@
   font-size: 0.9rem;
 }
 
+.blogs__error {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.blogs__error p {
+  margin: 0 0 1rem;
+}
+
+.blogs__error a {
+  color: inherit;
+  font-weight: 500;
+}
+
 .blogs__post {
   padding: 2.5rem 0;
   border-bottom: 1px solid #eee;
@@ -370,11 +386,7 @@
   font-size: 1rem;
   line-height: 1.7;
   color: #555;
-  margin-bottom: 1.5rem;
-}
-
-.blogs__excerpt p {
-  margin: 0;
+  margin: 0 0 1.5rem;
 }
 
 .blogs__read-more {
