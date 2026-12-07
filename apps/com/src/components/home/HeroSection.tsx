@@ -23,7 +23,7 @@ const HeroSection = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.6 }}
       >
-        Software engineer building backend systems. Based in Dublin.
+        Backend engineer building payments and financial systems. Based in Dublin.
       </motion.p>
     </motion.section>
   );

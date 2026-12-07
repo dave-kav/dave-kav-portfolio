@@ -1,5 +1,9 @@
 import type { ExperienceItem } from '../types.js';
 
+// Draft content refresh, Dec 2026. Comments marked TODO(Dave) are questions or
+// guesses to confirm before merging. The strongest change each role could get
+// is one concrete outcome (a number, a launch, a customer, a problem solved).
+
 export const experiences: ExperienceItem[] = [
   {
     type: 'work',
@@ -9,11 +13,14 @@ export const experiences: ExperienceItem[] = [
     period: '2025 - Present',
     location: 'Dublin, Ireland',
     description:
-      'Building backend systems and services for the Accounting, Taxes and Reporting domain. Developing robust, scalable solutions to support financial operations at scale.',
+      "Backend engineer on the Accounting, Tax and Reporting team at Whatnot, the live shopping marketplace. Building the services and data pipelines that keep the company's financial records accurate and its tax obligations met as the marketplace grows.",
     highlights: [
-      'Developing and maintaining backend services for financial reporting and tax compliance',
-      'Building scalable data solutions using Python, Snowflake, and DBT',
-      'Collaborating with cross-functional teams to deliver reliable, performant systems',
+      // TODO(Dave): name one system you built or own, and what it changed.
+      'Build and run backend services for financial reporting and tax compliance',
+      // TODO(Dave): guess. Is "models in Snowflake and DBT" right? Where does Teradata fit?
+      'Build data pipelines and models in Python, Snowflake and DBT that feed accounting and tax reporting',
+      // TODO(Dave): guess. Are finance/accounting the main partner teams?
+      'Work with finance, accounting and product partners to turn reporting requirements into reliable systems',
     ],
     technologies: ['Python', 'Snowflake', 'DBT', 'Teradata', 'PostgreSQL', 'MySQL', 'Datadog'],
     logo: '/logos/whatnot.png',
@@ -26,12 +33,15 @@ export const experiences: ExperienceItem[] = [
     period: '2024 - 2025',
     location: 'Dublin, Ireland',
     description:
-      "Led the Payments engineering team, responsible for the development and maintenance of the company's payment systems. Spearheaded the development of cloud-native applications on AWS, leveraging Rust for performance-critical components and TypeScript for seamless front-end and server-side logic.",
+      "Led the Payments engineering team at Evervault, a data security platform used to handle card and other sensitive data. Owned the team's roadmap and the AWS services behind it, using Rust for performance-critical paths and TypeScript across the API and front end.",
     highlights: [
-      'Led the development of new payment features and integrations, ensuring seamless adoption by clients and internal teams',
-      'Managed the team\'s technical roadmap and drove improvements in API functionality to enhance performance and developer usability',
-      'Mentored and guided engineers while establishing best practices for system reliability and security',
-      'Utilized Terraform to automate infrastructure provisioning and ensure scalability in dynamic production environments',
+      // TODO(Dave): which features/integrations? e.g. a network token, a PSP, card issuing.
+      'Led delivery of new payment features and integrations, from design through customer adoption',
+      // TODO(Dave): a number would help here (latency, error rate, adoption).
+      "Owned the team's technical roadmap and improved the API's performance and developer experience",
+      // TODO(Dave): how many engineers did you lead?
+      'Mentored engineers and set team practices for reliability and security',
+      'Automated infrastructure provisioning with Terraform across production environments',
     ],
     technologies: ['Rust', 'TypeScript', 'JavaScript', 'React', 'AWS', 'Terraform', 'PostgreSQL'],
     logo: '/logos/evervault.svg',
@@ -44,10 +54,13 @@ export const experiences: ExperienceItem[] = [
     period: '2022 - 2024',
     location: 'Dublin, Ireland',
     description:
-      'Played a central role in developing a next-generation Authentication and Cardholder Verification System (ACS) tailored for secure and frictionless eCommerce transactions. Focused on delivering robust features using TypeScript and AWS, ensuring system security, performance, and scalability.',
+      // TODO(Dave): guess. In 3-D Secure, ACS usually means Access Control Server.
+      // The old copy said "Authentication and Cardholder Verification System". Which is right?
+      'Core engineer on a next-generation 3-D Secure Access Control Server (ACS), the system that authenticates cardholders so online card payments are secure without adding friction. Built on TypeScript and AWS with a focus on security, performance and scale.',
     highlights: [
-      'Led the design and development of key system features using TypeScript and AWS for a scalable, secure architecture',
-      'Spearheaded migration from JavaScript to TypeScript, improving code maintainability across the codebase',
+      'Led the design and development of key ACS features on a scalable, secure AWS architecture',
+      'Drove the migration of the codebase from JavaScript to TypeScript, improving maintainability and catching bugs at build time',
+      // TODO(Dave): add one outcome, e.g. transaction volume, issuers onboarded, scheme certification.
     ],
     technologies: ['TypeScript', 'JavaScript', 'Node.js', 'AWS', 'MySQL', 'Redis'],
     logo: '/logos/apata.svg',
@@ -55,15 +68,18 @@ export const experiences: ExperienceItem[] = [
   {
     type: 'work',
     id: 4,
+    // TODO(Dave): there is an unused slack.svg logo. Was this role in Slack
+    // after the acquisition? If so, "Slack (Salesforce)" may read better.
     company: 'Salesforce',
     role: 'Software Engineer',
     period: '2021 - 2022',
     location: 'Dublin, Ireland',
     description:
-      "Contributed to the seamless integration of Salesforce's suite of tools into Slack, focusing on the development of user-centric Slack apps and robust backend systems. Leveraged TypeScript for building interactive Slack apps and Java/Spring for backend services, ensuring a cohesive experience for users.",
+      'Brought Salesforce tools into Slack, building interactive Slack apps in TypeScript and the Java and Spring services behind them.',
     highlights: [
-      'Built interactive Slack apps in TypeScript and backend integrations with Java/Spring',
-      'Managed infrastructure and CI/CD pipelines using AWS, Jenkins, and Terraform',
+      // TODO(Dave): which app(s)? Anything customers would recognise?
+      'Built interactive Slack apps in TypeScript and backend integrations in Java and Spring',
+      'Ran infrastructure and CI/CD pipelines with AWS, Jenkins and Terraform',
     ],
     technologies: ['TypeScript', 'Java', 'Spring', 'AWS', 'Jenkins', 'Terraform', 'PostgreSQL'],
     logo: '/logos/salesforce.png',
@@ -76,10 +92,13 @@ export const experiences: ExperienceItem[] = [
     period: '2017 - 2021',
     location: 'Dublin, Ireland',
     description:
-      "Worked on Workday's distributed integration runtime platform, building and maintaining microservices focused on high availability and performance at scale.",
+      // TODO(Dave): guess. Is "runs customer integrations" a fair description of the platform?
+      "Four years on Workday's distributed integration runtime, the platform that runs customers' integrations with other systems. Built and maintained Scala and Java microservices with a focus on availability and performance at scale.",
     highlights: [
-      'Optimized the integration runtime platform to reduce latency and improve uptime',
-      'Resolved high-priority production issues while maintaining system SLAs',
+      // TODO(Dave): this is your longest role and has the least detail. Any
+      // numbers (latency, uptime, scale) or a project you're proud of?
+      'Improved the integration runtime to reduce latency and increase uptime',
+      'Resolved high-priority production issues while keeping the platform within its SLAs',
     ],
     technologies: ['Scala', 'Java', 'Microservices', 'Distributed Systems'],
     logo: '/logos/workday.svg',
@@ -87,15 +106,15 @@ export const experiences: ExperienceItem[] = [
   {
     type: 'work',
     id: 6,
-    company: 'Qumas/Dassault Systemes',
+    company: 'Qumas (Dassault Systèmes)',
     role: 'Software Development Intern',
     period: '2016',
     location: 'Cork, Ireland',
     description:
-      'Built proof-of-concept solutions for data ingestion and indexing, working with real-time streaming and big data processing pipelines.',
+      'Built proof-of-concept data ingestion and indexing pipelines using real-time streaming and big data tools.',
     highlights: [
-      'Built prototypes using Apache Spark for distributed processing and Kafka for streaming',
-      'Implemented real-time data stream processing for high-volume, low-latency data handling',
+      'Prototyped distributed processing with Apache Spark and streaming with Kafka',
+      'Implemented real-time stream processing for high-volume, low-latency data',
     ],
     technologies: ['Apache Spark', 'Kafka', 'Big Data', 'Java'],
     logo: '/logos/dassault.png',
