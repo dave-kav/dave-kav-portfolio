@@ -67,7 +67,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #999;
+  color: #6b6b6b;
   margin-bottom: 1rem;
 }
 
@@ -109,7 +109,8 @@
   flex: 1;
 }
 
-.home__now h3 {
+.home__now h2 {
+  color: inherit;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 600;
   margin-bottom: 1rem;
@@ -154,6 +155,12 @@
   padding: 4rem 8vw;
 }
 
+.home__timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .home__timeline-item {
   display: grid;
   grid-template-columns: 48px 1fr 100px;
@@ -177,7 +184,8 @@
   padding: 6px;
 }
 
-.home__timeline-content h4 {
+.home__timeline-content h3 {
+  color: #0a0a0a;
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
@@ -199,7 +207,7 @@
 
 .home__timeline-year {
   font-size: 0.8rem;
-  color: #999;
+  color: #6b6b6b;
   text-align: right;
 }
 
@@ -246,7 +254,7 @@
   align-items: center;
   border-top: 1px solid #eee;
   font-size: 0.85rem;
-  color: #999;
+  color: #6b6b6b;
 }
 
 .home__footer a {
@@ -260,7 +268,7 @@
 
 .home__footer-hint {
   font-size: 0.8rem;
-  color: #bbb;
+  color: #707070;
 }
 
 /* Blogs page */
@@ -271,7 +279,7 @@
 
 .blogs__back {
   display: inline-block;
-  color: #999;
+  color: #6b6b6b;
   text-decoration: none;
   font-size: 0.9rem;
   margin-bottom: 3rem;
@@ -320,8 +328,24 @@
 .blogs__loading {
   text-align: center;
   padding: 4rem;
-  color: #999;
+  color: #6b6b6b;
   font-size: 0.9rem;
+}
+
+.blogs__error {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.blogs__error p {
+  margin: 0 0 1rem;
+}
+
+.blogs__error a {
+  color: inherit;
+  font-weight: 500;
 }
 
 .blogs__post {
@@ -336,7 +360,7 @@
 .blogs__post time {
   display: block;
   font-size: 0.8rem;
-  color: #999;
+  color: #6b6b6b;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.75rem;
@@ -363,11 +387,7 @@
   font-size: 1rem;
   line-height: 1.7;
   color: #555;
-  margin-bottom: 1.5rem;
-}
-
-.blogs__excerpt p {
-  margin: 0;
+  margin: 0 0 1.5rem;
 }
 
 .blogs__read-more {

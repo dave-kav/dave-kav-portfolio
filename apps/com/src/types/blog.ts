@@ -1,29 +1,16 @@
-export interface BlogPost {
-  guid: string;
+/** A post as written to public/writing.json by scripts/fetch-writing.mjs. */
+export interface WritingPost {
+  id: string;
   title: string;
   link: string;
-  description: string;
-  content: string;
-  pubDate: string;
-  author: string;
-  thumbnail?: string;
-  enclosure?: {
-    link: string;
-    type: string;
-  };
+  /** ISO 8601, or null when the feed date was unreadable. */
+  pubDate: string | null;
+  /** Plain text, already stripped of HTML at build time. */
+  excerpt: string;
 }
 
-export interface FeedData {
-  url: string;
-  title: string;
-  link: string;
-  author: string;
-  description: string;
-  image: string;
+export interface WritingFeed {
+  ok: boolean;
+  fetchedAt: string;
+  posts: WritingPost[];
 }
-
-export interface RSSFeedResponse {
-  status: string;
-  feed: FeedData;
-  items: BlogPost[];
-} 
