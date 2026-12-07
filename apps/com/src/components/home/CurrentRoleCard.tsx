@@ -1,16 +1,16 @@
 import React from 'react';
-import { Experience } from '../../types/experience';
+import type { ExperienceItem } from '@dave-kav/config';
 
 interface CurrentRoleCardProps {
-  experience: Experience;
+  experience: ExperienceItem;
 }
 
 const CurrentRoleCard = ({ experience }: CurrentRoleCardProps) => {
   return (
-    <section className="home__now">
-      <img src={experience.logo} alt={experience.company} className="home__now-logo" />
+    <section className="home__now" aria-labelledby="current-role-heading">
+      <img src={experience.logo} alt="" className="home__now-logo" />
       <div className="home__now-content">
-        <h3>{experience.role} at {experience.company}</h3>
+        <h2 id="current-role-heading">{experience.role} at {experience.company}</h2>
         <p>{experience.description}</p>
         <p className="home__tech">{experience.technologies.join(' · ')}</p>
       </div>

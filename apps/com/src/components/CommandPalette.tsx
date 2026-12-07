@@ -1,11 +1,37 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
+import { links } from '@dave-kav/config';
 import { Command } from '../types/common';
 import './CommandPalette.css';
 
 const HISTORY_KEY = 'command-palette-history';
 const MAX_HISTORY = 10;
+const LISTBOX_ID = 'command-palette-listbox';
+const optionId = (id: string) => `command-palette-option-${id}`;
+
+const openInNewTab = (url: string) => window.open(url, '_blank', 'noopener,noreferrer');
+
+/** Filter commands by query, then put recently used ones first. */
+export const rankCommands = (commands: Command[], query: string, history: string[]): Command[] => {
+  const lowerQuery = query.trim().toLowerCase();
+  const filtered = lowerQuery
+    ? commands.filter(
+        (cmd) => cmd.label.toLowerCase().includes(lowerQuery) || cmd.id.toLowerCase().includes(lowerQuery)
+      )
+    : commands;
+
+  if (history.length === 0) return filtered;
+
+  const rank = (id: string) => {
+    const i = history.indexOf(id);
+    return i === -1 ? Number.POSITIVE_INFINITY : i;
+  };
+  return [...filtered].sort((a, b) => {
+    const diff = rank(a.id) - rank(b.id);
+    return Number.isNaN(diff) ? 0 : diff;
+  });
+};
 
 const CommandPalette: React.FC = () => {
   const navigate = useNavigate();
@@ -13,6 +39,7 @@ const CommandPalette: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [history, setHistory] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem(HISTORY_KEY);
@@ -22,78 +49,41 @@ const CommandPalette: React.FC = () => {
     }
   });
 
-  const baseCommands: Command[] = [
-    {
-      id: 'blogs',
-      label: 'Read Blog',
-      icon: '✎',
-      action: () => navigate('/blogs'),
-    },
-    {
-      id: 'terminal',
-      label: 'Open Terminal',
-      icon: '>_',
-      action: () => window.open('https://dave-kav.dev', '_blank'),
-    },
-    {
-      id: 'github',
-      label: 'View GitHub',
-      icon: '{}',
-      action: () => window.open('https://github.com/dave-kav', '_blank'),
-    },
-    {
-      id: 'linkedin',
-      label: 'View LinkedIn',
-      icon: 'in',
-      action: () => window.open('https://linkedin.com/in/dave-kav', '_blank'),
-    },
-    {
-      id: 'email',
-      label: 'Send Email',
-      icon: '@',
-      action: () => window.location.href = 'mailto:work@dave-kav.com',
-    },
-    {
-      id: 'cv',
-      label: 'Download CV',
-      icon: '↓',
-      action: () => {
-        window.open('https://davidkavanagh.work', '_blank');
-      },
-    },
-  ];
+  const baseCommands = useMemo<Command[]>(
+    () => [
+      { id: 'blogs', label: 'Read Blog', icon: '✎', action: () => navigate('/blogs') },
+      { id: 'terminal', label: 'Open Terminal', icon: '>_', action: () => openInNewTab(links.terminal) },
+      { id: 'github', label: 'View GitHub', icon: '{}', action: () => openInNewTab(links.github) },
+      { id: 'linkedin', label: 'View LinkedIn', icon: 'in', action: () => openInNewTab(links.linkedin) },
+      { id: 'email', label: 'Send Email', icon: '@', action: () => { window.location.href = links.mailto; } },
+      { id: 'cv', label: 'Download CV', icon: '↓', action: () => openInNewTab(links.cv) },
+    ],
+    [navigate]
+  );
 
-  // Sort commands by recent usage and filter by query
-  const commands = useMemo(() => {
-    let filtered = baseCommands;
+  const commands = useMemo(
+    () => rankCommands(baseCommands, query, history),
+    [baseCommands, history, query]
+  );
 
-    // Filter by query
-    if (query) {
-      const lowerQuery = query.toLowerCase();
-      filtered = baseCommands.filter(cmd =>
-        cmd.label.toLowerCase().includes(lowerQuery) ||
-        cmd.id.toLowerCase().includes(lowerQuery)
-      );
-    }
+  const open = useCallback(() => {
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+    setQuery('');
+    setSelectedIndex(0);
+    setIsOpen(true);
+  }, []);
 
-    // Sort by recent usage
-    if (history.length === 0) return filtered;
-
-    const sorted = [...filtered].sort((a, b) => {
-      const aIndex = history.indexOf(a.id);
-      const bIndex = history.indexOf(b.id);
-      if (aIndex === -1 && bIndex === -1) return 0;
-      if (aIndex === -1) return 1;
-      if (bIndex === -1) return -1;
-      return aIndex - bIndex;
-    });
-    return sorted;
-  }, [history, query]);
+  const close = useCallback(() => {
+    setIsOpen(false);
+    setQuery('');
+    // Put keyboard focus back where it was before the palette opened.
+    returnFocusRef.current?.focus?.();
+    returnFocusRef.current = null;
+  }, []);
 
   const addToHistory = useCallback((commandId: string) => {
-    setHistory(prev => {
-      const filtered = prev.filter(id => id !== commandId);
-      const updated = [commandId, ...filtered].slice(0, MAX_HISTORY);
+    setHistory((prev) => {
+      const updated = [commandId, ...prev.filter((id) => id !== commandId)].slice(0, MAX_HISTORY);
       try {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
       } catch {}
@@ -101,50 +91,63 @@ const CommandPalette: React.FC = () => {
     });
   }, []);
 
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    // Don't trigger shortcuts when typing in an input
-    const target = e.target as HTMLElement;
-    const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
+  const runCommand = useCallback(
+    (command: Command) => {
+      addToHistory(command.id);
+      close();
+      command.action();
+    },
+    [addToHistory, close]
+  );
 
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      setIsOpen((prev) => {
-        if (!prev) {
-          setQuery('');
-          setSelectedIndex(0);
-        }
-        return !prev;
-      });
-    }
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
 
-    // `.` shortcut to open terminal (only when not typing and palette closed)
-    if (e.key === '.' && !isTyping && !isOpen) {
-      window.open('https://dave-kav.dev', '_blank');
-      return;
-    }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (isOpen) close();
+        else open();
+        return;
+      }
 
-    if (!isOpen) return;
+      // `.` opens the terminal site (only when not typing and the palette is closed)
+      if (e.key === '.' && !isTyping && !isOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        openInNewTab(links.terminal);
+        return;
+      }
 
-    if (e.key === 'Escape') {
-      setIsOpen(false);
-      setQuery('');
-    }
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % commands.length);
-    }
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + commands.length) % commands.length);
-    }
-    if (e.key === 'Enter' && commands.length > 0) {
-      e.preventDefault();
-      addToHistory(commands[selectedIndex].id);
-      commands[selectedIndex].action();
-      setIsOpen(false);
-      setQuery('');
-    }
-  }, [isOpen, selectedIndex, commands, addToHistory]);
+      if (!isOpen) return;
+
+      switch (e.key) {
+        case 'Escape':
+          e.preventDefault();
+          close();
+          break;
+        case 'Tab':
+          // Keep focus inside the dialog; the input drives all interaction.
+          e.preventDefault();
+          inputRef.current?.focus();
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          if (commands.length) setSelectedIndex((prev) => (prev + 1) % commands.length);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          if (commands.length) setSelectedIndex((prev) => (prev - 1 + commands.length) % commands.length);
+          break;
+        case 'Enter':
+          if (commands[selectedIndex]) {
+            e.preventDefault();
+            runCommand(commands[selectedIndex]);
+          }
+          break;
+      }
+    },
+    [isOpen, open, close, selectedIndex, commands, runCommand]
+  );
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);
@@ -152,12 +155,9 @@ const CommandPalette: React.FC = () => {
   }, [handleKeyDown]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      inputRef.current?.focus();
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    inputRef.current?.focus();
     return () => {
       document.body.style.overflow = '';
     };
@@ -168,74 +168,85 @@ const CommandPalette: React.FC = () => {
     setSelectedIndex(0);
   }, [query]);
 
-  const handleCommand = (command: Command) => {
-    addToHistory(command.id);
-    command.action();
-    setIsOpen(false);
-  };
+  const activeCommand = commands[selectedIndex];
 
   return (
     <>
       {/* Mobile trigger button */}
       <button
+        type="button"
         className="command-palette__mobile-trigger"
-        onClick={() => setIsOpen(true)}
-        aria-label="Open menu"
+        onClick={open}
+        aria-label="Open command menu"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
       >
-        ⌘
+        <span aria-hidden="true">⌘</span>
       </button>
 
       <AnimatePresence>
         {isOpen && (
-        <>
-          <motion.div
-            className="command-palette__overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
-          />
-          <motion.div
-            className="command-palette"
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.15 }}
-          >
-            <div className="command-palette__header">
-              <span className="command-palette__search-icon">⌘</span>
-              <input
-                ref={inputRef}
-                type="text"
-                className="command-palette__input"
-                placeholder="Search actions..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <kbd>esc</kbd>
-            </div>
-            <ul className="command-palette__list">
+          <>
+            <motion.div
+              className="command-palette__overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={close}
+              aria-hidden="true"
+            />
+            <motion.div
+              className="command-palette"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command menu"
+              initial={{ opacity: 0, scale: 0.95, y: -20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: -20 }}
+              transition={{ duration: 0.15 }}
+            >
+              <div className="command-palette__header">
+                <span className="command-palette__search-icon" aria-hidden="true">⌘</span>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className="command-palette__input"
+                  placeholder="Search actions..."
+                  aria-label="Search actions"
+                  role="combobox"
+                  aria-expanded="true"
+                  aria-autocomplete="list"
+                  aria-controls={LISTBOX_ID}
+                  aria-activedescendant={activeCommand ? optionId(activeCommand.id) : undefined}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <kbd aria-hidden="true">esc</kbd>
+              </div>
               {commands.length === 0 ? (
-                <li className="command-palette__empty">No matching commands</li>
+                <p className="command-palette__empty" role="status">No matching commands</p>
               ) : (
-                commands.map((cmd, index) => (
-                  <li key={cmd.id}>
-                    <button
-                      onClick={() => handleCommand(cmd)}
-                      className={index === selectedIndex ? 'selected' : ''}
+                <ul className="command-palette__list" id={LISTBOX_ID} role="listbox" aria-label="Actions">
+                  {commands.map((cmd, index) => (
+                    <li
+                      key={cmd.id}
+                      id={optionId(cmd.id)}
+                      role="option"
+                      aria-selected={index === selectedIndex}
+                      className={`command-palette__option${index === selectedIndex ? ' selected' : ''}`}
+                      onClick={() => runCommand(cmd)}
                       onMouseEnter={() => setSelectedIndex(index)}
                     >
-                      <span className="command-palette__icon">{cmd.icon}</span>
+                      <span className="command-palette__icon" aria-hidden="true">{cmd.icon}</span>
                       <span>{cmd.label}</span>
-                    </button>
-                  </li>
-                ))
+                    </li>
+                  ))}
+                </ul>
               )}
-            </ul>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };
