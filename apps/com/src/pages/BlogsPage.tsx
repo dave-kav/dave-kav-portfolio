@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { links } from '@dave-kav/config';
 import { fetchRSSFeed } from '../utils/rssFetcher';
 import { formatDate, htmlToText, toIsoDate } from '../utils/text';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { PAGE_META } from '../pageMeta';
 import { BlogPost } from '../types/blog';
 import ExternalLink from '../components/ExternalLink';
 import '../styles/home.css';
@@ -11,6 +13,8 @@ import '../styles/home.css';
 type Status = 'loading' | 'ready' | 'error';
 
 const BlogsPage: FC = () => {
+  usePageMeta(PAGE_META['/blogs']);
+
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [status, setStatus] = useState<Status>('loading');
 
