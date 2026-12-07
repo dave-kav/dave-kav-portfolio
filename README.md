@@ -30,6 +30,24 @@ pnpm dev:com    # Run dave-kav.com locally
 pnpm dev:dev    # Run dave-kav.dev locally
 ```
 
+## Build and pre-rendering
+
+`com` and `dev` are Vite + React apps. `pnpm build` in either app:
+
+1. builds the client bundle into `build/`,
+2. builds `src/entry-server.tsx` for Node into `build-ssr/`,
+3. runs `scripts/prerender.mjs`, which renders each route to static HTML
+   (`/` → `build/index.html`, `/blogs` → `build/blogs.html`) and removes `build-ssr/`.
+
+The browser then hydrates that markup (`src/main.tsx`). To pre-render a new
+route, add it to the `prerender.mjs` arguments in the app's `build` script.
+Unknown paths fall back to `index.html` through Cloudflare Pages' SPA mode, so
+don't add a top-level `404.html` or a `/* /index.html 200` rule in `_redirects`
+(that rule would override the pre-rendered pages).
+
+Code that touches `window`, `document` or `localStorage` must run in an effect
+or be guarded, because it also runs in Node at build time.
+
 ## Deployment
 
 All deployments are automated via GitHub Actions on push to `main`.

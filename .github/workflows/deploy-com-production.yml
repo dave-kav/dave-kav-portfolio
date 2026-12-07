@@ -6,6 +6,7 @@ on:
     paths:
       - 'apps/com/**'
       - 'packages/config/**'
+      - 'scripts/**'
   workflow_dispatch:
 
 permissions:

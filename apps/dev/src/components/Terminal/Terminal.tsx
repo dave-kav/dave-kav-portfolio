@@ -186,11 +186,12 @@ interface HistoryEntry {
 }
 
 const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
-  );
+  // Default to desktop so the pre-rendered HTML and the first client render
+  // match; the real width is read after mount.
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -475,6 +476,30 @@ export const Terminal: React.FC = () => {
 
   return (
     <div className="terminal-window">
+      {/* Plain-text profile for screen readers and crawlers. The terminal itself
+          starts empty, so without this the pre-rendered page has no content. */}
+      <section className="visually-hidden" aria-label="Profile summary">
+        <h1>David Kavanagh, Software Engineer</h1>
+        <p>
+          I build scalable backend systems and solve complex engineering challenges.
+          Based in Dublin, Ireland. Type <code>help</code> in the terminal to explore.
+        </p>
+        <h2>Experience</h2>
+        <ul>
+          {experiences.map((exp) => (
+            <li key={exp.id}>
+              {exp.role} at {exp.company} ({exp.period}). {exp.description}
+            </li>
+          ))}
+        </ul>
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://dave-kav.com">dave-kav.com</a></li>
+          <li><a href="https://github.com/dave-kav">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/dave-kav">LinkedIn</a></li>
+          <li><a href="mailto:work@dave-kav.com">work@dave-kav.com</a></li>
+        </ul>
+      </section>
       {/* Title bar */}
       <div className="terminal-window__titlebar">
         <div className="terminal-window__buttons">
